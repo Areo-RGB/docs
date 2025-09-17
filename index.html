@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einverständniserklärung</title>
+    <style>
+        /* Mobile First Base Styles */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #fff;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+            border: none;
+            box-shadow: none;
+            box-sizing: border-box;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            max-width: 150px;
+            height: auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px; /* Prevents iOS zoom on focus */
+        }
+        
+        input[readonly] {
+            background-color: #e9e9e9;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens if needed */
+        }
+
+        .radio-group label {
+            font-weight: normal;
+        }
+
+        .signature-fields {
+            display: flex;
+            flex-direction: column; /* Stack fields vertically on mobile */
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .signature-fields input {
+            border: none;
+            border-bottom: 1px dotted #333;
+            border-radius: 0;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px 25px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Tablet and Desktop Styles */
+        @media (min-width: 768px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .signature-fields {
+                flex-direction: row; /* Fields side-by-side on desktop */
+                justify-content: space-between;
+            }
+
+            .signature-fields .field {
+                flex-grow: 1;
+            }
+
+            button {
+                width: auto; /* Revert button width */
+            }
+        }
+
+
+        /* Styles for printing */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .button-container {
+                display: none;
+            }
+            input, textarea {
+                border: 1px solid #ccc !important;
+            }
+            input[readonly] {
+                 background-color: #fff !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="form-header">
+            <img src="h03-logo.png" alt="Hertha 03 Zehlendorf Logo" class="logo">
+        </header>
+
+        <form id="consentForm">
+            <h1>Einverständniserklärung der Teilnahme zur<br>Ferienfreizeit/Gruppenfahrt des Vereins</h1>
+
+            <div class="form-section">
+                <label for="verein">Verein:</label>
+                <input type="text" id="verein" name="verein" value="F.C. Hertha 03 Zehlendorf e.V." readonly>
+            </div>
+
+            <div class="form-section">
+                <p><b>1.</b></p>
+                <label for="childName">Name des Sohnes/Tochter:</label>
+                <input type="text" id="childName" name="childName" required>
+                <br><br>
+                <label for="childDob">geb. am:</label>
+                <input type="date" id="childDob" name="childDob" required>
+                <br><br>
+                <label for="parentAddress">Anschrift der Eltern:</label>
+                <textarea id="parentAddress" name="parentAddress" required></textarea>
+                <br><br>
+                <label for="emergencyPhone">Telefon für Notfälle:</label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" required>
+            </div>
+
+            <div class="form-section">
+                <p><b>2.</b> Hiermit erkläre(n) ich/wir uns einverstanden, dass mein/unser Kind an der Ferienfreizeit/Gruppenfahrt teilnimmt:</p>
+                <label for="tripName">Ferienfreizeit/Gruppenfahrt:</label>
+                <input type="text" id="tripName" name="tripName" value="53. WerbellinseeCup" readonly>
+                <br><br>
+                <label for="dateFrom">während der Zeit vom:</label>
+                <input type="text" id="dateFrom" name="dateFrom" value="19.09.2024" readonly>
+                <br><br>
+                <label for="dateTo">bis:</label>
+                <input type="text" id="dateTo" name="dateTo" value="21.09.2024" readonly>
+            </div>
+
+            <div class="form-section">
+                <p><b>3.</b> Für einen möglichen Krankheitsfall erkläre(n) ich/wir vorsorglich:</p>
+                <p>a) Mein/Unser Kind ist bei folgender Krankenkasse versichert:</p>
+                <input type="text" id="healthInsurance" name="healthInsurance" required>
+                
+                <p>b) Mein/Unser Kind ist privat versichert:</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="privateInsurance" value="ja"> ja</label>
+                    <label><input type="radio" name="privateInsurance" value="nein" checked> nein</label>
+                </div>
+
+                <p>c) Ich/Wir verpflichte(n) mich/uns zur Übernahme u. Zahlung entstehender Kosten:</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="coverCosts" value="ja" checked> ja</label>
+                    <label><input type="radio" name="coverCosts" value="nein"> nein</label>
+                </div>
+
+                <p>d) Mein/Unser Kind ist zusätzlich auslandskrankenversichert:</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="foreignInsurance" value="ja"> ja</label>
+                    <label><input type="radio" name="foreignInsurance" value="nein" checked> nein</label>
+                </div>
+                
+                <p>e) Name, Anschrift und Telefon des Hausarztes:</p>
+                <textarea id="familyDoctor" name="familyDoctor"></textarea>
+            </div>
+            
+            <div class="form-section">
+                <p><b>4.</b> Mein/Unser Kind ist geimpft:</p>
+                <label for="tetanusDate">a) gegen Tetanus am:</label>
+                <input type="date" id="tetanusDate" name="tetanusDate">
+                <br><br>
+                <label for="otherVaccinations">b) in letzter Zeit gegen:</label>
+                <input type="text" id="otherVaccinations" name="otherVaccinations">
+            </div>
+
+            <div class="form-section">
+                <p><b>5.</b> Ich/Wir bin/sind damit einverstanden, dass erforderlichenfalls notwendige ärztliche Behandlungen durchgeführt werden.</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="medicalConsent" value="ja" checked> ja</label>
+                    <label><input type="radio" name="medicalConsent" value="nein"> nein</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <p><b>6.</b> Mein/unser Kind hat folgende gesundheitlichen Schäden, die besondere Rücksicht oder Maßnahmen erfordern:</p>
+                <textarea id="healthIssues" name="healthIssues"></textarea>
+            </div>
+
+            <div class="form-section">
+                <p><b>7.</b> Über erforderliche Arzneimittel informiere(n) ich/wir die Begleitpersonen.</p>
+            </div>
+            
+            <div class="form-section">
+                <p><b>8.</b> Ich/Wir bin/sind damit einverstanden, dass mein/unser Kind die Unterkunft bzw. Trainingsstätte bei festgesetzter Freizeit verlassen darf:</p>
+                <p>- ohne Aufsicht allein:</p>
+                 <div class="radio-group">
+                    <label><input type="radio" name="leaveAlone" value="ja"> ja</label>
+                    <label><input type="radio" name="leaveAlone" value="nein" checked> nein</label>
+                </div>
+                <p>- nur in Gruppen:</p>
+                 <div class="radio-group">
+                    <label><input type="radio" name="leaveInGroups" value="ja" checked> ja</label>
+                    <label><input type="radio" name="leaveInGroups" value="nein"> nein</label>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <p><b>9.</b> Ich/Wir bin/sind damit einverstanden, dass mein/unser Kind an allen organisierten Veranstaltungen während der Ferienfreizeit/der Gruppenfahrt teilnehmen darf, insbesondere:</p>
+                <p>a) unter Aufsicht am Baden:</p>
+                 <div class="radio-group">
+                    <label><input type="radio" name="canBathe" value="ja" checked> ja</label>
+                    <label><input type="radio" name="canBathe" value="nein"> nein</label>
+                </div>
+                <p>mein/unser Kind kann schwimmen:</p>
+                 <div class="radio-group">
+                    <label><input type="radio" name="canSwim" value="ja" checked> ja</label>
+                    <label><input type="radio" name="canSwim" value="nein"> nein</label>
+                </div>
+                <p>b) an sonstigen sportlichen Aktivitäten:</p>
+                 <div class="radio-group">
+                    <label><input type="radio" name="sportsActivities" value="ja" checked> ja</label>
+                    <label><input type="radio" name="sportsActivities" value="nein"> nein</label>
+                </div>
+                <p>c) an Besichtigungen und Veranstaltungen:</p>
+                 <div class="radio-group">
+                    <label><input type="radio" name="canVisit" value="ja" checked> ja</label>
+                    <label><input type="radio" name="canVisit" value="nein"> nein</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                 <p><b>10.</b> Mir/Uns ist bekannt, dass den Teilnehmern der Genuss alkoholischer Getränke und Drogen sowie das eigenmächtige Entfernen von der Gruppe untersagt sind.</p>
+                 <p><b>11.</b> Bei grober Disziplinlosigkeit bzw. einem schwerwiegendem Verstoß gegen die Anordnungen der Aufsichtspersonen, Krankheit oder einem sonstigen wichtigen Grund verpflichte(n) ich/wir mich/uns, auf eigene Kosten für den umgehenden und geeigneten Rücktransport (Abholung) meines/unseres Kindes zu sorgen. Sollte(n) ich/wir nicht in der Lage sein, die Abholung zu ermöglichen oder sollte(n) ich/wir nicht erreichbar sein, übernehme(n) ich/wir unverzüglich alle für den Rücktransport anfallenden Kosten (auch diejenigen für die begleitende Aufsichtsperson).</p>
+            </div>
+
+            <div class="form-section">
+                <p><b>12.</b> Mein/Unser Kind ist haftpflichtversichert mit weltweiter Deckung:</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="liabilityInsurance" value="ja" checked> ja</label>
+                    <label><input type="radio" name="liabilityInsurance" value="nein"> nein</label>
+                </div>
+                <br>
+                <label for="insuranceCompany">Versicherungsgesellschaft:</label>
+                <input type="text" id="insuranceCompany" name="insuranceCompany">
+            </div>
+            
+            <div class="form-section">
+                <p><b>13.</b> Ich/Wir erkläre(n) uns einverstanden, dass die Begleitpersonen Aufsichtspflichten wahrnehmen, erforderliche Entscheidungen treffen und schadenabwendende oder -mindernde Maßnahmen einleiten dürfen.</p>
+                <p><b>14.</b> Wird die Teilnahme meines/unseres Kindes vor Beginn der Freizeit abgesagt, erkläre(n) ich/wir uns bereit, eventuell entstehende Kosten (insbesondere Stornokosten, nicht erstattungsfähige Reisekosten und vergebliche Aufwendungen des Veranstalters) voll oder anteilig zu übernehmen.</p>
+                <p><b>15.</b> Eine Haftung des Vereins und seiner Aufsichtsperson(en) gegenüber dem Teilnehmer und den gesetzlichen Vertretern ist ausgeschlossen, sofern nicht eine grob fahrlässige oder vorsätzliche Pflichtverletzung Ursache der Schäden ist. Der Haftungsausschluss greift nicht bei der Verletzung von Leben, Körper und Gesundheit.</p>
+                <p><b>16.</b> Ich/Wir erkläre(n) uns bereit dem Verein den Schaden zu erstatten, der dem Verein dadurch entsteht, dass unser Kind einen Dritten mut- bzw. böswillig schädigt.</p>
+                <p><b>17.</b> Ich/Wir sind damit einverstanden, dass eventuell während der Freizeit gemachte Fotos/Videos von meinem/unserem Kind vom Verein für Öffentlichkeitsarbeit (z.B. Vereinshomepage) genutzt werden dürfen.</p>
+                <p><b>18.</b> Ich/Wir haben die vorstehenden Ausführungen aufmerksam gelesen, mit meinem/unserem Kind besprochen, und stimme(n) diesen vorbehaltlos zu. Die von uns gemachten Angaben sind vollständig und wahrheitsgemäß.</p>
+            </div>
+
+            <div class="form-section">
+                <p><b>19.</b> Sonstige Bemerkungen:</p>
+                <textarea id="otherRemarks" name="otherRemarks"></textarea>
+            </div>
+            
+            <div class="signature-fields">
+                <div class="field">
+                    <label for="locationDate">Ort, Datum</label>
+                    <input type="text" id="locationDate" name="locationDate">
+                </div>
+                <div class="field">
+                    <label for="signature">Unterschrift des/der gesetzlichen Vertreter(s)</label>
+                    <input type="text" id="signature" name="signature">
+                </div>
+            </div>
+
+        </form>
+
+        <div class="button-container">
+            <button type="button" onclick="window.print()">Save as PDF</button>
+        </div>
+    </div>
+
+</body>
+</html>
