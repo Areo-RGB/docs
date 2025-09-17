@@ -153,10 +153,26 @@
 
         /* Styles for printing */
         @media print {
+            @page {
+                margin: 0.5in;
+                size: A4;
+                /* Remove browser headers and footers */
+                margin-top: 0.5in;
+                margin-bottom: 0.5in;
+                @top-left { content: ""; }
+                @top-center { content: ""; }
+                @top-right { content: ""; }
+                @bottom-left { content: ""; }
+                @bottom-center { content: ""; }
+                @bottom-right { content: ""; }
+            }
+            
             body {
                 background-color: #fff;
                 padding: 0;
                 margin: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
             .container {
                 box-shadow: none;
@@ -173,6 +189,12 @@
             }
             input[readonly] {
                  background-color: #fff !important;
+            }
+            
+            /* Hide any potential browser-generated content */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
         }
     </style>
@@ -405,7 +427,7 @@
         </form>
 
         <div class="button-container">
-            <button type="button" onclick="window.print()">Save as PDF</button>
+            <button type="button" onclick="printWithoutHeaders()">Save as PDF</button>
         </div>
     </div>
 
@@ -416,6 +438,36 @@
                 childNameInput.value = this.value;
             }
         });
+
+        // Function to print without headers/footers
+        function printWithoutHeaders() {
+            // Try to disable headers and footers programmatically
+            const printCSS = `
+                @media print {
+                    @page { 
+                        margin: 0.5in;
+                        size: A4;
+                    }
+                    body { 
+                        margin: 0; 
+                        padding: 0; 
+                    }
+                }
+            `;
+            
+            // Create a style element for print-specific styles
+            const style = document.createElement('style');
+            style.textContent = printCSS;
+            document.head.appendChild(style);
+            
+            // Open print dialog
+            window.print();
+            
+            // Remove the temporary style after printing
+            setTimeout(() => {
+                document.head.removeChild(style);
+            }, 1000);
+        }
     </script>
 </body>
 </html>
