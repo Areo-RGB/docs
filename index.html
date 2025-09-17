@@ -126,6 +126,8 @@
             background-color: #0056b3;
         }
 
+
+
         /* Tablet and Desktop Styles */
         @media (min-width: 768px) {
             .container {
@@ -217,7 +219,7 @@
             <div class="form-section">
                 <p><b>1.</b></p>
                 <label for="childNameSelector">Name des Sohnes/Tochter:</label>
-                <select id="childNameSelector" style="margin-bottom: 10px;">
+                <select id="childNameSelector" required>
                     <option value="">Bitte wählen...</option>
                     <option value="Erik">Erik</option>
                     <option value="Arvid">Arvid</option>
@@ -233,11 +235,12 @@
                     <option value="Metin">Metin</option>
                     <option value="Paul">Paul</option>
                     <option value="Silas">Silas</option>
+                    <option value="other">Anderer Name...</option>
                 </select>
-                <input type="text" id="childName" name="childName" required placeholder="... oder hier eintragen">
+                <input type="text" id="childName" name="childName" placeholder="Anderen Namen hier eingeben" style="display: none; margin-top: 10px;">
                 <br><br>
                 <label for="childDob">geb. am:</label>
-                <input type="date" id="childDob" name="childDob" required>
+                <input type="date" id="childDob" name="childDob" value="2014-01-01" required>
                 <br><br>
                 <label for="parentAddress">Anschrift der Eltern:</label>
                 <textarea id="parentAddress" name="parentAddress" required></textarea>
@@ -427,20 +430,95 @@
         </form>
 
         <div class="button-container">
-            <button type="button" onclick="printWithoutHeaders()">Save as PDF</button>
+            <button type="button" onclick="printWithoutHeaders()">📄 Save as PDF</button>
         </div>
     </div>
 
     <script>
         document.getElementById('childNameSelector').addEventListener('change', function() {
             const childNameInput = document.getElementById('childName');
-            if (this.value) {
-                childNameInput.value = this.value;
+            const selectedValue = this.value;
+            
+            if (selectedValue === 'other') {
+                // Show text input for custom name
+                childNameInput.style.display = 'block';
+                childNameInput.required = true;
+                childNameInput.value = '';
+                childNameInput.focus();
+            } else if (selectedValue) {
+                // Hide text input and use selected name
+                childNameInput.style.display = 'none';
+                childNameInput.required = false;
+                childNameInput.value = selectedValue;
+            } else {
+                // No selection made
+                childNameInput.style.display = 'none';
+                childNameInput.required = false;
+                childNameInput.value = '';
             }
         });
 
+        // Function to get the current child name
+        function getCurrentChildName() {
+            const selector = document.getElementById('childNameSelector');
+            const textInput = document.getElementById('childName');
+            
+            if (selector.value === 'other') {
+                return textInput.value.trim();
+            } else {
+                return selector.value;
+            }
+        }
+
+        // Check for duplicate submissions
+        function checkForDuplicates() {
+            const childName = getCurrentChildName();
+            if (!childName) return false;
+            
+            const completedForms = JSON.parse(localStorage.getItem('completedForms') || '[]');
+            return completedForms.includes(childName);
+        }
+
+        // Mark form as completed for a child
+        function markFormCompleted(childName) {
+            if (!childName) return;
+            
+            const completedForms = JSON.parse(localStorage.getItem('completedForms') || '[]');
+            if (!completedForms.includes(childName)) {
+                completedForms.push(childName);
+                localStorage.setItem('completedForms', JSON.stringify(completedForms));
+            }
+        }
+
         // Function to print without headers/footers
         function printWithoutHeaders() {
+            // Get the child's name from the form
+            const childName = getCurrentChildName();
+            const originalTitle = document.title;
+            
+            // Check for duplicates
+            if (checkForDuplicates()) {
+                const proceed = confirm(`Eine Einverständniserklärung für "${childName}" wurde bereits erstellt. Möchten Sie trotzdem fortfahren?`);
+                if (!proceed) {
+                    return;
+                }
+            }
+            
+            // Validate required fields
+            const form = document.getElementById('consentForm');
+            if (!form.checkValidity()) {
+                alert('Bitte füllen Sie alle Pflichtfelder aus.');
+                form.reportValidity();
+                return;
+            }
+            
+            // Update document title with child's name if provided
+            if (childName) {
+                document.title = `Einverständniserklärung ${childName}`;
+            } else {
+                document.title = 'Einverständniserklärung';
+            }
+            
             // Try to disable headers and footers programmatically
             const printCSS = `
                 @media print {
@@ -460,14 +538,18 @@
             style.textContent = printCSS;
             document.head.appendChild(style);
             
-            // Open print dialog
+            // Mark as completed and open print dialog
+            markFormCompleted(childName);
             window.print();
             
-            // Remove the temporary style after printing
+            // Restore original title and remove temporary style after printing
             setTimeout(() => {
+                document.title = originalTitle;
                 document.head.removeChild(style);
             }, 1000);
         }
+
+
     </script>
 </body>
 </html>
